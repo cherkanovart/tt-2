@@ -1,8 +1,4 @@
-export type PostPreview = {
-  id: number;
-  title: string;
-  excerpt: string;
-};
+import type { PostPreview } from '@/features/posts/model/post.types';
 
 export type PostCardProps = {
   post: PostPreview;

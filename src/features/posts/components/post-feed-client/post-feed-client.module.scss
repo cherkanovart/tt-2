@@ -1,0 +1,40 @@
+.postFeedClient {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-block: 24px 8px;
+
+  &__button {
+    min-inline-size: 9rem;
+    min-height: 44px;
+    padding-inline: 22px;
+    border: 1px solid var(--color-primary);
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 620;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 4px;
+    }
+
+    &:disabled {
+      color: var(--color-text-muted);
+      border-color: var(--color-border);
+      cursor: progress;
+    }
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 14px;
+    text-align: center;
+  }
+}

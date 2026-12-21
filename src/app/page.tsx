@@ -4,8 +4,7 @@ import '@fontsource-variable/newsreader/standard-italic.css';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PostGrid } from '../features/posts/components';
-import { POST_PREVIEWS } from '../features/posts/preview-posts';
+import { PostFeed } from '@/features/posts/components';
 import styles from './page.module.scss';
 
 export const metadata: Metadata = {
@@ -39,10 +38,10 @@ export default function HomePage() {
           />
         </div>
 
-        <PostGrid posts={POST_PREVIEWS} />
+        <PostFeed />
 
         <footer className={styles.home__footer}>
-          Sample posts from{' '}
+          Posts from{' '}
           <a href="https://jsonplaceholder.typicode.com/">JSONPlaceholder</a>
         </footer>
       </div>

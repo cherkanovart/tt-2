@@ -1,0 +1,21 @@
+import {
+  JSON_PLACEHOLDER_HTTP_ERROR,
+  JSON_PLACEHOLDER_ORIGIN,
+  JSON_PLACEHOLDER_TIMEOUT_MS,
+} from './constants';
+
+export function requestJsonPlaceholder(path: string): Promise<Response> {
+  return fetch(`${JSON_PLACEHOLDER_ORIGIN}${path}`, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(JSON_PLACEHOLDER_TIMEOUT_MS),
+  });
+}
+
+export async function readJsonResponse(response: Response): Promise<unknown> {
+  if (!response.ok) {
+    throw new Error(JSON_PLACEHOLDER_HTTP_ERROR, { cause: response.status });
+  }
+
+  const data: unknown = await response.json();
+  return data;
+}
