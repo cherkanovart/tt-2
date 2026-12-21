@@ -7,6 +7,7 @@ import { useCommentForm } from './use-comment-form';
 
 export function CommentForm(props: CommentFormProps) {
   const { register, onSubmit, errors, isSubmitting } = useCommentForm(props);
+  const submitError = errors.root?.message;
 
   return (
     <form
@@ -50,13 +51,17 @@ export function CommentForm(props: CommentFormProps) {
           error={errors.body?.message}
           {...register('body')}
         />
-        <button className={styles.commentForm__submit} type="submit">
-          {isSubmitting ? 'Posting…' : 'Post comment'}
+        <button
+          className={styles.commentForm__submit}
+          type="submit"
+          aria-busy={isSubmitting}
+        >
+          <span className={styles.commentForm__submitLabel}>Post comment</span>
           <ArrowUpRight size={18} aria-hidden />
         </button>
-        {errors.root?.message && (
+        {submitError && (
           <p className={styles.commentForm__error} role="alert">
-            {errors.root.message}
+            {submitError}
           </p>
         )}
       </fieldset>
