@@ -18,3 +18,30 @@ body {
   color: var(--color-primary);
   font: 400 1rem/1.5 var(--font-body);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(.comment-move),
+  ::view-transition-group(.comment-enter) {
+    animation-duration: 200ms;
+    animation-timing-function: ease-out;
+  }
+
+  ::view-transition-new(.comment-enter) {
+    animation: commentEnter 200ms ease-out both;
+  }
+}
+
+@keyframes commentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

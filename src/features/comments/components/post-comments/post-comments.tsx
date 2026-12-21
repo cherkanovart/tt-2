@@ -1,27 +1,29 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { CommentForm } from '@/features/comments/components/comment-form/comment-form';
-import { CommentsList } from '@/features/comments/components/comments-list/comments-list';
+import { startTransition, Suspense, useRef, useState } from 'react';
 import type {
   CommentContent,
   PostedComment,
 } from '@/features/comments/model/comment.types';
+import { CommentForm } from '../comment-form/comment-form';
+import { CommentsFeed } from '../comments-feed/comments-feed';
+import { CommentsSkeleton } from '../comments-skeleton/comments-skeleton';
 import styles from './post-comments.module.scss';
 import type { PostCommentsProps } from './post-comments.types';
 
 export function PostComments({
   postId,
   postTitle,
-  initialComments,
+  initialPage,
 }: PostCommentsProps) {
   const [postedComments, setPostedComments] = useState<PostedComment[]>([]);
   const nextCommentId = useRef(1);
-  const comments = [...postedComments, ...initialComments];
 
   function addComment(comment: CommentContent) {
     const posted = { ...comment, id: `local-${nextCommentId.current++}` };
-    setPostedComments((current) => [posted, ...current]);
+    startTransition(() => {
+      setPostedComments((current) => [posted, ...current]);
+    });
   }
 
   return (
@@ -33,7 +35,13 @@ export function PostComments({
         <p className={styles.postComments__postTitle}>{postTitle}</p>
       </header>
       <CommentForm postId={postId} onPosted={addComment} />
-      <CommentsList comments={comments} />
+      <Suspense fallback={<CommentsSkeleton postedComments={postedComments} />}>
+        <CommentsFeed
+          postId={postId}
+          initialPage={initialPage}
+          postedComments={postedComments}
+        />
+      </Suspense>
     </section>
   );
 }

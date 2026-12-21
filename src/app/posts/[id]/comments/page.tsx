@@ -13,17 +13,9 @@ export default async function CommentsPage({
   const id = parsePostId((await params).id);
   if (id === null) notFound();
 
-  const commentsRequest = getComments(id).then(
-    (comments) => ({ comments }),
-    (error: unknown) => ({ error }),
-  );
-
+  const initialPage = getComments(id).catch(() => null);
   const post = await getPost(id, { cached: true });
   if (!post) notFound();
-
-  const result = await commentsRequest;
-
-  if ('error' in result) throw result.error;
 
   return (
     <>
@@ -33,7 +25,7 @@ export default async function CommentsPage({
           key={post.id}
           postId={post.id}
           postTitle={post.title}
-          initialComments={result.comments}
+          initialPage={initialPage}
         />
       </Reader>
     </>

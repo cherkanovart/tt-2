@@ -1,0 +1,40 @@
+@use '@/styles/skeleton';
+
+.commentsSkeleton {
+  @include skeleton.pulse;
+
+  &__count {
+    @include skeleton.line(6rem, 14px);
+    margin-block: 4px;
+  }
+
+  &__item {
+    padding-block: 26px 29px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__author {
+    @include skeleton.line(48%, 19px);
+    margin-block-end: 20px;
+  }
+
+  &__line {
+    @include skeleton.line(100%, 13px);
+
+    & + & {
+      margin-top: 13px;
+    }
+
+    &:last-child {
+      width: 64%;
+    }
+  }
+
+  &__item:nth-of-type(even) &__author {
+    width: 36%;
+  }
+
+  &__item:nth-of-type(even) &__line:last-child {
+    width: 80%;
+  }
+}

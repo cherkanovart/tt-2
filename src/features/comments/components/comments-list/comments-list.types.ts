@@ -5,4 +5,5 @@ import type {
 
 export type CommentsListProps = {
   comments: readonly (Comment | PostedComment)[];
+  hasMore: boolean;
 };
