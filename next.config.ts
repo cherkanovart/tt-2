@@ -17,6 +17,10 @@ function withPostIdPattern(path: string) {
 }
 
 const nextConfig: NextConfig = {
+  experimental:
+    process.env.FOLIO_TEST === '1'
+      ? { isrFlushToDisk: false, fetchCacheKeyPrefix: 'test' }
+      : {},
   output: process.env.FOLIO_STANDALONE_BUILD === '1' ? 'standalone' : undefined,
   turbopack: { root: process.cwd() },
   redirects() {
