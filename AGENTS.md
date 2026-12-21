@@ -22,9 +22,20 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Keep feature components, styles, state, and requests together in `src/features/<feature>`.
 - Put shared UI in `src/components` and shared technical helpers in `src/lib` as needed.
 
+## Component folders and exports
+
+- Give each component a dedicated folder under `components/`. Name the files after the folder, such as `post-card/post-card.tsx` and `post-card/post-card.module.scss`.
+- Put named component types in `<component>.types.ts` in the same folder. For example, use `post-card/post-card.types.ts` for `PostCardProps`.
+- Define the public API in `components/index.ts` with explicit named exports for components and `export type` for public types. Consumers outside `components/` import its public components and types through this index.
+- Inside `components/`, import sibling components and types directly from their files.
+
 ## Styles
 
-- Use SCSS Modules (`*.module.scss`) and BEM class names such as `post-grid__title`.
+- Use SCSS Modules (`*.module.scss`). Write each BEM segment in camelCase.
+  - Block `postCard`.
+  - Element `postCard__shortTitle`, with `__` separating the block and element.
+  - Modifier `postCard_compact` or `postCard__shortTitle_compact`, with `_` before the modifier.
+- Make every module class name a valid JavaScript identifier and access it with dot notation, such as `styles.postCard__shortTitle`.
 - Keep semantic color and typography tokens in `src/app/globals.scss`. Reference those tokens from component styles.
 - Design mobile-first and use the shared Sass breakpoints in `src/styles/_breakpoints.scss`.
 
