@@ -1,3 +1,5 @@
+@use '../styles/breakpoints';
+
 .home {
   min-height: 100dvh;
   background: var(--color-background);
@@ -12,40 +14,36 @@
   &__masthead {
     display: flex;
     align-items: center;
-    min-height: 84px;
+    min-height: 68px;
     border-bottom: 1px solid var(--color-border);
   }
 
   &__brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 7px;
     min-height: 44px;
     color: inherit;
-    font-size: 30px;
+    font-size: 26px;
     font-weight: 680;
     letter-spacing: -0.065em;
     text-decoration: none;
   }
 
   &__logo {
-    width: 32px;
-    height: 30px;
+    width: 27px;
+    height: 25px;
     background: var(--color-accent);
     mask: url('/folio.svg') center / contain no-repeat;
   }
 
   &__intro {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    padding-block: clamp(28px, 3vw, 42px) clamp(24px, 3vw, 48px);
+    padding-block: 36px 20px;
   }
 
   &__title {
     margin: 0.14em 0 0;
-    font: 430 clamp(48px, 7.9vw, 106px)/1.04 var(--font-display);
+    font: 430 14vw/1.04 var(--font-display);
     letter-spacing: -0.06em;
     white-space: nowrap;
 
@@ -60,8 +58,10 @@
   }
 
   &__illustration {
-    width: 46%;
+    display: block;
+    width: 91%;
     height: auto;
+    margin: 4px 0 0 auto;
     mix-blend-mode: multiply;
   }
 
@@ -81,34 +81,36 @@
     outline-offset: 4px;
   }
 
-  @media (max-width: 660px) {
+  @media (width >= breakpoints.$medium) {
     &__masthead {
-      min-height: 68px;
+      min-height: 84px;
     }
 
     &__brand {
-      gap: 7px;
-      font-size: 26px;
+      gap: 10px;
+      font-size: 30px;
     }
 
     &__logo {
-      width: 27px;
-      height: 25px;
+      width: 32px;
+      height: 30px;
     }
 
     &__intro {
-      display: block;
-      padding-block: 36px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-block: clamp(28px, 3vw, 42px) clamp(24px, 3vw, 48px);
     }
 
     &__title {
-      font-size: 14vw;
+      font-size: clamp(48px, 7.9vw, 106px);
     }
 
     &__illustration {
-      display: block;
-      width: 91%;
-      margin: 4px 0 0 auto;
+      width: 46%;
+      margin: 0;
     }
   }
 }

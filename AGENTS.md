@@ -26,6 +26,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - Use SCSS Modules (`*.module.scss`) and BEM class names such as `post-grid__title`.
 - Keep semantic color and typography tokens in `src/app/globals.scss`. Reference those tokens from component styles.
+- Design mobile-first and use the shared Sass breakpoints in `src/styles/_breakpoints.scss`.
 
 ## Git
 

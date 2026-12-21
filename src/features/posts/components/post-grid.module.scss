@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints';
+
 .post-grid {
   --grid-gutter: clamp(22px, 2.45vw, 36px);
 
@@ -84,7 +86,11 @@
     color: var(--color-accent);
   }
 
-  @media (min-width: 621px) {
+  @media (width >= breakpoints.$medium) {
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     &__item {
       padding-block: 30px;
     }
@@ -94,11 +100,7 @@
     }
   }
 
-  @media (min-width: 621px) and (max-width: 940px) {
-    &__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
+  @media (breakpoints.$medium <= width < breakpoints.$wide) {
     &__item:nth-child(even) &__card {
       padding-left: var(--grid-gutter);
       border-left: 1px solid var(--color-border);
@@ -109,7 +111,7 @@
     }
   }
 
-  @media (min-width: 941px) {
+  @media (width >= breakpoints.$wide) {
     &__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
