@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CommentForm } from '@/features/comments/components/comment-form/comment-form';
 import { CommentsList } from '@/features/comments/components/comments-list/comments-list';
 import type {
@@ -16,10 +16,11 @@ export function PostComments({
   initialComments,
 }: PostCommentsProps) {
   const [postedComments, setPostedComments] = useState<PostedComment[]>([]);
+  const nextCommentId = useRef(1);
   const comments = [...postedComments, ...initialComments];
 
   function addComment(comment: CommentContent) {
-    const posted = { ...comment, id: crypto.randomUUID() };
+    const posted = { ...comment, id: `local-${nextCommentId.current++}` };
     setPostedComments((current) => [posted, ...current]);
   }
 
