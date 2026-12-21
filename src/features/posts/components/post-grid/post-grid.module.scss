@@ -1,4 +1,4 @@
-@use '../../../../styles/breakpoints';
+@use '@/styles/breakpoints';
 
 .postGrid {
   --grid-gutter: clamp(22px, 2.45vw, 36px);
