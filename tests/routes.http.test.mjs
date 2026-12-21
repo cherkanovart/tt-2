@@ -1,4 +1,3 @@
-// Run after `npm run build` to check the actual HTTP status from the App Router.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { intercept, setupApp } from './fixtures/folio.mjs';

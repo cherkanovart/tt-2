@@ -3,7 +3,6 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
 
-// Next normally provides this global when its server starts.
 globalThis.AsyncLocalStorage ??= AsyncLocalStorage;
 const { getRedirectUrl, getRewrittenUrl, unstable_getResponseFromNextConfig } =
   await import('next/experimental/testing/server.js');

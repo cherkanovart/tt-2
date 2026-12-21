@@ -11,7 +11,6 @@ const snapshotSchema = z.object({
 
 const historySchema = z.object({ folioFeed: snapshotSchema });
 
-// Back has its own history entry. The “All posts” link creates a new one.
 let lastVisit: z.infer<typeof snapshotSchema> | undefined;
 
 export function readFeedSnapshot() {

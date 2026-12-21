@@ -25,7 +25,6 @@ export async function getComments(
   const data = await readJsonResponse(response);
   const batch = commentsBatchSchema(postId, cursor).parse(data);
 
-  // id_gte is inclusive, so the extra row starts the next page.
   return {
     comments: batch.slice(0, COMMENTS_PER_PAGE),
     nextCursor: batch[COMMENTS_PER_PAGE]?.id ?? null,

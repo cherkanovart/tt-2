@@ -22,7 +22,6 @@ export function PostFeedClient({ initialPage }: PostFeedClientProps) {
   const [saved] = useState(readFeedSnapshot);
   const [feed, setFeed] = useState(saved?.feed ?? initialPage);
 
-  // Restore after the App Router has handled scrolling for the incoming link.
   useEffect(() => {
     if (!saved) return;
     focusPost(listRef.current, saved.selectedIndex);

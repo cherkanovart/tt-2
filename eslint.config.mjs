@@ -9,7 +9,6 @@ import tseslint from 'typescript-eslint';
 const hooks = reactHooks.configs.flat.recommended;
 const reactTypescript = react.configs['strict-typescript'];
 
-// Let the official Hooks plugin report overlapping rules once.
 const reactRules = Object.entries(reactTypescript.rules).filter(
   ([name]) => !(name.replace('@eslint-react/', 'react-hooks/') in hooks.rules),
 );
