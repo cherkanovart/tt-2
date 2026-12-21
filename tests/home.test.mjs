@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
-import { setupApp } from './fixtures/folio.mjs';
+import { post, setupApp } from './fixtures/folio.mjs';
 
 const appUrl = setupApp();
 
@@ -34,6 +34,21 @@ async function openHome(t, reducedMotion = 'reduce') {
   await top.waitFor();
   return { page, cards, more, top };
 }
+
+test('post links use only the title and open the full article', async (t) => {
+  const { page } = await openHome(t);
+  const card = page
+    .getByRole('link', { name: post.title, exact: true })
+    .first();
+  const excerpt = await card.locator('p').textContent();
+  assert.ok(excerpt.length <= 100);
+  assert.ok(excerpt.endsWith('…'));
+  assert.ok(post.body.replace('\n', ' ').startsWith(excerpt.slice(0, -1)));
+
+  await card.click();
+  await page.waitForURL(appUrl('/post-1'));
+  assert.equal(await page.locator('article p').textContent(), post.body);
+});
 
 test('Show More reveals the first new post and Back to top keeps all posts loaded', async (t) => {
   const { page, cards, more, top } = await openHome(t, 'no-preference');

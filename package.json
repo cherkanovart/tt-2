@@ -14,7 +14,7 @@
     "format:check": "prettier --check .",
     "format:staged": "node scripts/check-staged-format.mjs",
     "commitlint": "commitlint --edit",
-    "prepare": "node scripts/install-git-hooks.mjs"
+    "hooks:install": "git config --local core.hooksPath .githooks"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

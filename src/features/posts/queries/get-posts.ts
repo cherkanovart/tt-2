@@ -6,10 +6,21 @@ import {
 import { POST_OFFSET_SCHEMA, POSTS_BATCH_SCHEMA } from './get-posts.schema';
 import type { PostsPage } from './get-posts.types';
 import {
+  EXCERPT_MAX_LENGTH,
   POSTS_CACHE,
   POSTS_PATH,
   POSTS_PER_PAGE,
 } from './posts-query.constants';
+
+function createExcerpt(body: string) {
+  const text = body.replace(/\s+/g, ' ');
+  if (text.length <= EXCERPT_MAX_LENGTH) return text;
+
+  const limit = EXCERPT_MAX_LENGTH - 1;
+  const lastSpace = text.lastIndexOf(' ', limit);
+  const end = lastSpace > 0 ? lastSpace : limit;
+  return `${text.slice(0, end)}…`;
+}
 
 async function fetchPosts(offset: number): Promise<PostsPage> {
   const params = new URLSearchParams({
@@ -22,7 +33,7 @@ async function fetchPosts(offset: number): Promise<PostsPage> {
   const posts = batch.slice(0, POSTS_PER_PAGE).map(({ id, title, body }) => ({
     id,
     title,
-    excerpt: body,
+    excerpt: createExcerpt(body),
   }));
 
   return { posts, hasMore: batch.length > POSTS_PER_PAGE };

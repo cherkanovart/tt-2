@@ -13,6 +13,8 @@ npm run dev
 
 Open [Folio](http://localhost:3000/) in your browser. To run the production build locally, use `npm run build` followed by `npm start`.
 
+To enable optional formatting and commit message checks, run `npm run hooks:install`. This sets `core.hooksPath` to `.githooks` in this clone. `npm ci` leaves your Git settings unchanged.
+
 ## Run with Docker
 
 ```sh
@@ -40,7 +42,7 @@ The container runs the standalone Next.js build as the `node` user. It needs net
 
 Use a test email address when posting a comment. A Server Action sends the form to `POST /posts/{id}/comments`. A successful reply appears at the top of the discussion. If submission fails, the form keeps the draft.
 
-**JSONPlaceholder simulates writes.** Reloading the page restores the original comments.
+**JSONPlaceholder simulates writes.** Your reply disappears when you leave or reload the page.
 
 ## Checks
 

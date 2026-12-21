@@ -5,7 +5,6 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY package.json package-lock.json ./
-COPY scripts/install-git-hooks.mjs ./scripts/install-git-hooks.mjs
 RUN --mount=type=cache,target=/root/.npm npm ci
 
 COPY . .

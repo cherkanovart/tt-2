@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { useId } from 'react';
 import { TextField } from '@/features/comments/components/text-field/text-field';
 import { COMMENT_FORM_LIMITS } from '@/features/comments/model/comment-form.constants';
 import styles from './comment-form.module.scss';
@@ -6,6 +7,7 @@ import type { CommentFormProps } from './comment-form.types';
 import { useCommentForm } from './use-comment-form';
 
 export function CommentForm(props: CommentFormProps) {
+  const hintId = useId();
   const { register, onSubmit, errors, isSubmitting } = useCommentForm(props);
   const submitError = errors.root?.message;
 
@@ -35,6 +37,7 @@ export function CommentForm(props: CommentFormProps) {
           <TextField
             label="Email"
             type="email"
+            aria-describedby={hintId}
             autoComplete="email"
             maxLength={COMMENT_FORM_LIMITS.email}
             required
@@ -51,6 +54,10 @@ export function CommentForm(props: CommentFormProps) {
           error={errors.body?.message}
           {...register('body')}
         />
+        <p className={styles.commentForm__hint} id={hintId}>
+          Use a test email for this demo. Your comment disappears when you leave
+          or reload the page.
+        </p>
         <button
           className={styles.commentForm__submit}
           type="submit"

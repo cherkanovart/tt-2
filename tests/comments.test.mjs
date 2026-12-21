@@ -44,6 +44,23 @@ async function submitComment(page) {
   await page.getByRole('button', { name: 'Post comment' }).click();
 }
 
+test('the email field keeps the demo hint alongside its validation error', async (t) => {
+  const page = await openComments(t);
+  const email = page.getByLabel('Email', { exact: true });
+  const hint = page.getByText(/Use a test email.*leave or reload/);
+  await hint.waitFor();
+  await page.getByRole('button', { name: 'Post comment' }).click();
+  const error = page.getByText('Enter a valid email address.');
+  await error.waitFor();
+  const descriptions = await email.evaluate((field) =>
+    field.ariaDescribedByElements.map((element) => element.textContent),
+  );
+  assert.deepEqual(descriptions, [
+    await hint.textContent(),
+    await error.textContent(),
+  ]);
+});
+
 test('a million comments still render only the first 20 on the server', async () => {
   fixture.commentCount = 1_000_000;
   const page = await globalThis.fetch(appUrl('/post-1-comments'));

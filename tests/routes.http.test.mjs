@@ -31,6 +31,28 @@ for (const [path, status] of [
   });
 }
 
+test('the feed API returns only short previews and keeps whole words when possible', async (t) => {
+  const opening = 'A quiet morning. '.repeat(5).trim();
+  intercept(t, 'GET /posts', () =>
+    globalThis.Response.json([
+      { id: 25, title: 'Short', body: 'At dawn.' },
+      {
+        id: 26,
+        title: 'Long',
+        body: `${opening}\nAn-unusually-long-word follows.`,
+      },
+      { id: 27, title: 'Unbroken', body: 'a'.repeat(101) },
+    ]),
+  );
+  const response = await globalThis.fetch(appUrl('/api/posts?offset=24'));
+  const { posts } = await response.json();
+  assert.deepEqual(posts, [
+    { id: 25, title: 'Short', excerpt: 'At dawn.' },
+    { id: 26, title: 'Long', excerpt: `${opening}…` },
+    { id: 27, title: 'Unbroken', excerpt: `${'a'.repeat(99)}…` },
+  ]);
+});
+
 test('a malformed 200 is retried and only the valid posts page is cached', async (t) => {
   const url = appUrl('/api/posts?offset=12');
   const page = Array.from({ length: 12 }, (_, i) => ({

@@ -6,7 +6,11 @@ import next from 'next';
 
 const hostname = '127.0.0.1';
 const fetch = globalThis.fetch;
-const post = { id: 1, title: 'A walk by the sea', body: 'At dawn.' };
+export const post = {
+  id: 1,
+  title: 'A walk by the sea',
+  body: 'At dawn we followed the coast past the empty fishing boats.\nThe lighthouse was still lit when we reached the cliffs.',
+};
 const posts = Array.from({ length: 25 }, (_, index) => ({
   ...post,
   id: index + 1,

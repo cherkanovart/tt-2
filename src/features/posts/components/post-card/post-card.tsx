@@ -6,11 +6,13 @@ import type { PostCardProps } from './post-card.types';
 
 export function PostCard({ post, className, onNavigate }: PostCardProps) {
   const cardClass = [styles.postCard, className].filter(Boolean).join(' ');
+  const titleId = `post-${post.id}-title`;
 
   return (
     <Link
       className={cardClass}
       href={`/post-${post.id}`}
+      aria-labelledby={titleId}
       prefetch={false}
       onNavigate={onNavigate}
     >
@@ -23,7 +25,9 @@ export function PostCard({ post, className, onNavigate }: PostCardProps) {
         strokeWidth={1.6}
         aria-hidden
       />
-      <h3 className={styles.postCard__title}>{post.title}</h3>
+      <h3 className={styles.postCard__title} id={titleId}>
+        {post.title}
+      </h3>
       <p className={styles.postCard__excerpt}>{post.excerpt}</p>
     </Link>
   );
