@@ -1,22 +1,35 @@
 import type { NextConfig } from 'next';
 
-const positiveIdPattern = '[1-9][0-9]*';
-const postSource = `/post-:id(${positiveIdPattern})`;
-const postDestination = '/posts/:id';
+const POSITIVE_ID_PATTERN = '[1-9][0-9]*';
+const POST_PUBLIC_PATH = '/post-:id';
+const POST_APP_PATH = '/posts/:id';
+
+const POST_ROUTES = [
+  { publicPath: POST_PUBLIC_PATH, appPath: POST_APP_PATH },
+  {
+    publicPath: `${POST_PUBLIC_PATH}-comments`,
+    appPath: `${POST_APP_PATH}/comments`,
+  },
+];
+
+function withPostIdPattern(path: string) {
+  return path.replace(':id', `:id(${POSITIVE_ID_PATTERN})`);
+}
 
 const nextConfig: NextConfig = {
   turbopack: { root: process.cwd() },
+  redirects() {
+    return POST_ROUTES.map(({ publicPath, appPath }) => ({
+      source: withPostIdPattern(appPath),
+      destination: publicPath,
+      permanent: true,
+    }));
+  },
   rewrites() {
-    return [
-      {
-        source: postSource,
-        destination: postDestination,
-      },
-      {
-        source: `${postSource}-comments`,
-        destination: `${postDestination}/comments`,
-      },
-    ];
+    return POST_ROUTES.map(({ publicPath, appPath }) => ({
+      source: withPostIdPattern(publicPath),
+      destination: appPath,
+    }));
   },
 };
 
