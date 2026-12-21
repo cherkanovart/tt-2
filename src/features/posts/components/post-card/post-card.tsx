@@ -1,16 +1,22 @@
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import { LinkLabel } from '@/components';
 import styles from './post-card.module.scss';
 import type { PostCardProps } from './post-card.types';
 
-export function PostCard({ post, className }: PostCardProps) {
+export function PostCard({ post, className, onNavigate }: PostCardProps) {
+  const cardClass = [styles.postCard, className].filter(Boolean).join(' ');
+
   return (
     <Link
-      className={[styles.postCard, className].filter(Boolean).join(' ')}
+      className={cardClass}
       href={`/post-${post.id}`}
       prefetch={false}
+      onNavigate={onNavigate}
     >
-      <span className={styles.postCard__number}>Post {post.id}</span>
+      <span className={styles.postCard__number}>
+        <LinkLabel>Post {post.id}</LinkLabel>
+      </span>
       <ArrowUpRight
         className={styles.postCard__arrow}
         size={21}

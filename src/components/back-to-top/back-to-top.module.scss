@@ -1,0 +1,12 @@
+@use '@/styles/buttons';
+
+.backToTop {
+  @include buttons.primary;
+  position: fixed;
+  z-index: 1;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: 48px;
+  padding: 0;
+  cursor: pointer;
+}

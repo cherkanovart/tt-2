@@ -1,8 +1,8 @@
-import type { PostPreview } from '@/features/posts/model/post.types';
-import { PostCard } from '@/features/posts/components/post-card/post-card';
+import { PostCard } from '../post-card/post-card';
 import styles from './post-grid.module.scss';
+import type { PostGridProps } from './post-grid.types';
 
-export function PostGrid({ posts }: { posts: readonly PostPreview[] }) {
+export function PostGrid({ posts, ref, onNavigate }: PostGridProps) {
   return (
     <section className={styles.postGrid} aria-labelledby="posts">
       <h2 id="posts" className={styles.postGrid__heading}>
@@ -11,10 +11,14 @@ export function PostGrid({ posts }: { posts: readonly PostPreview[] }) {
           {posts.length}
         </span>
       </h2>
-      <ol className={styles.postGrid__list} role="list">
-        {posts.map((post) => (
+      <ol ref={ref} className={styles.postGrid__list} role="list">
+        {posts.map((post, index) => (
           <li key={post.id} className={styles.postGrid__item}>
-            <PostCard post={post} className={styles.postGrid__card} />
+            <PostCard
+              post={post}
+              className={styles.postGrid__card}
+              onNavigate={() => onNavigate(index)}
+            />
           </li>
         ))}
       </ol>

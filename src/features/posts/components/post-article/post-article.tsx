@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { LinkLabel } from '@/components';
 import styles from './post-article.module.scss';
 import type { PostArticleProps } from './post-article.types';
 
@@ -17,7 +18,7 @@ export function PostArticle({ post }: PostArticleProps) {
         className={styles.postArticle__commentsLink}
         href={`/post-${post.id}-comments`}
       >
-        View comments
+        <LinkLabel>View comments</LinkLabel>
         <ArrowRight size={18} aria-hidden />
       </Link>
     </article>

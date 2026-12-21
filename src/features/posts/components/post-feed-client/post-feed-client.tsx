@@ -1,18 +1,48 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ShowMore } from '@/components';
 import { getMorePosts } from '@/features/posts/queries/get-more-posts';
 import { LOAD_MORE_POSTS_ERROR } from '@/features/posts/queries/posts-query.constants';
+import { captureReadingPosition } from '@/lib/reading-position';
 import { PostGrid } from '../post-grid/post-grid';
 import { PostGridSkeleton } from '../post-grid-skeleton/post-grid-skeleton';
+import { readFeedSnapshot, saveFeedSnapshot } from './post-feed-history';
 import type { PostFeedClientProps } from './post-feed-client.types';
 
-export function PostFeedClient({ initialPage }: PostFeedClientProps) {
-  const [feed, setFeed] = useState(initialPage);
+function focusPost(list: HTMLOListElement | null, index: number) {
+  const item = list?.children[index];
+  item?.querySelector('a')?.focus({ preventScroll: true });
+  return item;
+}
 
-  async function handleShowMore(signal: AbortSignal) {
-    const next = await getMorePosts(feed.posts.length, signal);
+export function PostFeedClient({ initialPage }: PostFeedClientProps) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const revealIndexRef = useRef<number | null>(null);
+  const [saved] = useState(readFeedSnapshot);
+  const [feed, setFeed] = useState(saved?.feed ?? initialPage);
+
+  // Restore after the App Router has handled scrolling for the incoming link.
+  useEffect(() => {
+    if (!saved) return;
+    focusPost(listRef.current, saved.selectedIndex);
+    window.scrollTo({ top: saved.scrollY, behavior: 'instant' });
+  }, [saved]);
+
+  useLayoutEffect(() => {
+    const index = revealIndexRef.current;
+    if (index === null) return;
+    revealIndexRef.current = null;
+    focusPost(listRef.current, index)?.scrollIntoView({ block: 'start' });
+  }, [feed]);
+
+  async function loadMore(signal: AbortSignal) {
+    const isUnchanged = captureReadingPosition();
+    const offset = feed.posts.length;
+    const next = await getMorePosts(offset, signal);
+    if (next.posts.length > 0 && isUnchanged()) {
+      revealIndexRef.current = offset;
+    }
     setFeed((current) => ({
       posts: current.posts.concat(next.posts),
       hasMore: next.hasMore,
@@ -21,11 +51,15 @@ export function PostFeedClient({ initialPage }: PostFeedClientProps) {
 
   return (
     <>
-      <PostGrid posts={feed.posts} />
+      <PostGrid
+        ref={listRef}
+        posts={feed.posts}
+        onNavigate={(index) => saveFeedSnapshot(feed, index)}
+      />
       {feed.hasMore && (
         <ShowMore
           fallback={<PostGridSkeleton append />}
-          onLoad={handleShowMore}
+          onLoad={loadMore}
           errorMessage={LOAD_MORE_POSTS_ERROR}
         />
       )}

@@ -1,4 +1,6 @@
 @mixin primary {
+  --color-skeleton: var(--color-text-muted);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
