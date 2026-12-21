@@ -1,0 +1,19 @@
+@mixin line($width, $height) {
+  display: block;
+  width: $width;
+  height: $height;
+  background: var(--color-skeleton);
+  border-radius: 4px;
+}
+
+@mixin pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: skeletonPulse 1.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes skeletonPulse {
+    to {
+      opacity: 0.52;
+    }
+  }
+}

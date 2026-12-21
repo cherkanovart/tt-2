@@ -1,0 +1,45 @@
+@use '@/styles/breakpoints';
+@use '@/styles/skeleton';
+
+.postGridSkeleton {
+  @include skeleton.pulse;
+  padding-block: 4px 5px;
+
+  &__count {
+    @include skeleton.line(2rem, 1.5rem);
+    border-radius: 20px;
+  }
+
+  &__number {
+    @include skeleton.line(3.75rem, 13px);
+    margin-bottom: 22px;
+  }
+
+  &__title {
+    @include skeleton.line(94%, clamp(20px, 1.65vw, 25px));
+
+    & + & {
+      width: 66%;
+      margin-block: 8px 18px;
+    }
+  }
+
+  &__line {
+    @include skeleton.line(100%, 13px);
+
+    & + & {
+      width: 82%;
+      margin-top: 11px;
+    }
+  }
+
+  @media (width >= breakpoints.$medium) {
+    &__number {
+      margin-bottom: 29px;
+    }
+
+    &__title + &__title {
+      margin-bottom: 22px;
+    }
+  }
+}

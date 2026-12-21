@@ -7,5 +7,4 @@ export type PostFeedClientProps = {
 export type PostFeedState = {
   posts: readonly PostPreview[];
   hasMore: boolean;
-  status: 'idle' | 'loading' | 'error';
 };

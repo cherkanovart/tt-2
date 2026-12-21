@@ -2,8 +2,9 @@ import '@fontsource-variable/newsreader/standard-italic.css';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { connection } from 'next/server';
+import { Suspense } from 'react';
 import { SiteHeader } from '@/components';
-import { PostFeed } from '@/features/posts/components';
+import { PostFeed, PostGridSkeleton } from '@/features/posts/components';
 import styles from './page.module.scss';
 
 export const metadata: Metadata = {
@@ -33,7 +34,9 @@ export default async function HomePage() {
           />
         </div>
 
-        <PostFeed />
+        <Suspense fallback={<PostGridSkeleton />}>
+          <PostFeed />
+        </Suspense>
 
         <footer className={styles.home__footer}>
           Posts from{' '}
