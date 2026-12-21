@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { SubmitEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { COMMENT_SUBMIT_ERROR } from '@/features/comments/model/comment-form.constants';
 import { COMMENT_FORM_SCHEMA } from '@/features/comments/model/comment-form.schema';
 import { createComment } from '@/features/comments/mutations/create-comment';
+import { captureReadingPosition } from '@/lib/reading-position';
 import type { CommentFormProps } from './comment-form.types';
 
 export function useCommentForm({ postId, onPosted }: CommentFormProps) {
@@ -17,16 +19,25 @@ export function useCommentForm({ postId, onPosted }: CommentFormProps) {
     defaultValues: { name: '', email: '', body: '' },
   });
 
-  const onSubmit = handleSubmit(async (values) => {
-    const result = await createComment(postId, values).catch(() => null);
-    if (!result?.ok) {
-      setError('root', { message: result?.error ?? COMMENT_SUBMIT_ERROR });
+  function showError(message = COMMENT_SUBMIT_ERROR) {
+    setError('root', { message });
+  }
+
+  const submit = handleSubmit(async (values) => {
+    const isUnchanged = captureReadingPosition();
+    const result = await createComment(postId, values);
+    if (!result.ok) {
+      showError(result.error);
       return;
     }
 
-    onPosted(result.comment);
+    onPosted(result.comment, isUnchanged());
     reset();
   });
+
+  function onSubmit(event: SubmitEvent<HTMLFormElement>) {
+    submit(event).catch(() => showError());
+  }
 
   return { register, onSubmit, errors, isSubmitting };
 }

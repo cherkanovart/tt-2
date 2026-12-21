@@ -22,19 +22,23 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(.comment-move),
   ::view-transition-group(.comment-enter) {
-    animation-duration: 200ms;
-    animation-timing-function: ease-out;
+    animation-duration: 330ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   ::view-transition-new(.comment-enter) {
-    animation: commentEnter 200ms ease-out both;
+    animation: commentEnter 380ms ease-out both;
   }
 }
 
 @keyframes commentEnter {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-14px);
+  }
+
+  25% {
+    opacity: 0;
   }
 }
 

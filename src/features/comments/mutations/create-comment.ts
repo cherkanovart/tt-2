@@ -45,6 +45,8 @@ export async function createComment(
     const data = await readJsonResponse(response);
     const { name, body } = COMMENT_SCHEMA.extend({
       postId: z.union([z.literal(post.id), z.literal(String(post.id))]),
+      name: COMMENT_FORM_SCHEMA.shape.name,
+      body: COMMENT_FORM_SCHEMA.shape.body,
     }).parse(data);
 
     return { ok: true, comment: { name, body } };

@@ -48,10 +48,7 @@
   }
 
   &__submit[aria-busy='true'] &__submitLabel {
-    @include skeleton.pulse;
-    color: transparent;
-    background: var(--color-text-muted);
-    border-radius: 4px;
+    @include skeleton.label;
   }
 
   @media (width >= breakpoints.$medium) {

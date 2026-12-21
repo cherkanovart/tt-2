@@ -1,6 +1,12 @@
 'use client';
 
-import { startTransition, Suspense, useRef, useState } from 'react';
+import {
+  startTransition,
+  Suspense,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import type {
   CommentContent,
   PostedComment,
@@ -17,17 +23,32 @@ export function PostComments({
   initialPage,
 }: PostCommentsProps) {
   const [postedComments, setPostedComments] = useState<PostedComment[]>([]);
-  const nextCommentId = useRef(1);
+  const nextIdRef = useRef(1);
+  const sectionRef = useRef<HTMLElement>(null);
+  const revealRef = useRef(false);
 
-  function addComment(comment: CommentContent) {
-    const posted = { ...comment, id: `local-${nextCommentId.current++}` };
+  useLayoutEffect(() => {
+    if (!revealRef.current) return;
+    revealRef.current = false;
+    sectionRef.current
+      ?.querySelector('ol li')
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [postedComments]);
+
+  function addComment(comment: CommentContent, reveal: boolean) {
+    revealRef.current = reveal;
+    const posted = { ...comment, id: `local-${nextIdRef.current++}` };
     startTransition(() => {
       setPostedComments((current) => [posted, ...current]);
     });
   }
 
   return (
-    <section className={styles.postComments} aria-labelledby="comments-title">
+    <section
+      ref={sectionRef}
+      className={styles.postComments}
+      aria-labelledby="comments-title"
+    >
       <header className={styles.postComments__header}>
         <h1 id="comments-title" className={styles.postComments__title}>
           Comments

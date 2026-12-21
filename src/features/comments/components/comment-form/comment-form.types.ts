@@ -3,5 +3,5 @@ import type { PostId } from '@/features/posts/model/post.types';
 
 export type CommentFormProps = {
   postId: PostId;
-  onPosted: (comment: CommentContent) => void;
+  onPosted: (comment: CommentContent, reveal: boolean) => void;
 };
