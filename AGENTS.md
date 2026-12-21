@@ -24,6 +24,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Keep the shared JSONPlaceholder HTTP client in `src/lib/json-placeholder`. Feature queries choose the endpoint and validate the response.
 - Put shared UI in `src/components`.
 
+## Engineering
+
+- Keep JSX declarative. Use named booleans for visibility, such as `hasMore && <ShowMore />`. Resolve compound conditions, comparisons, fallback values, and labels before the return.
+- Normalize data at the boundary. Keep collections as arrays, represent loading and errors separately, and use functional state updates when appending items. Avoid optional chains and empty-array fallbacks inside spreads.
+- Give multi-element loading, error, and empty states named components. Keep Suspense fallbacks to a single component. Show skeletons matching the pending content and preserve already visible items.
+- Before handing off UI changes, check the render code for inline business logic and repeated conditions. Keep simple prop access and list mapping in JSX.
+
 ## Component folders and exports
 
 - Give each component a dedicated folder under `components/`. Name the files after the folder, such as `post-card/post-card.tsx` and `post-card/post-card.module.scss`.
