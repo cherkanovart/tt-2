@@ -1,6 +1,5 @@
 import { fetchPage } from '@/lib/fetch-page';
-import { POSTS_PAGE_SCHEMA } from './get-posts.schema';
-import type { PostsPage } from './get-posts.types';
+import { POSTS_PAGE_SCHEMA, type PostsPage } from './get-posts.schema';
 import { POSTS_PAGE_API_PATH } from './posts-query.constants';
 
 export async function getMorePosts(

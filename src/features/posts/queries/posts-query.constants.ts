@@ -1,4 +1,5 @@
 export const POSTS_PATH = '/posts';
+export const JSON_PLACEHOLDER_POST_COUNT = 100;
 export const POSTS_CACHE = { revalidate: 5 * 60 } as const;
 export const POSTS_PER_PAGE = 12;
 export const EXCERPT_MAX_LENGTH = 100;

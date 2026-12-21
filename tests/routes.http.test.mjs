@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { intercept, setupApp } from './fixtures/folio.mjs';
+import { intercept, post, setupApp } from './fixtures/folio.mjs';
 
 const appUrl = setupApp();
 
@@ -30,6 +30,32 @@ for (const [path, status] of [
     assert.equal(response.status, status);
   });
 }
+
+test('invalid offsets never reach the source and the last page is cached', async (t) => {
+  const lastPage = [97, 98, 99, 100].map((id) => ({ ...post, id }));
+  const requests = intercept(t, 'GET /posts', () =>
+    globalThis.Response.json(lastPage),
+  );
+  for (const offset of [-12, 1, 95, 108, 120]) {
+    const response = await globalThis.fetch(
+      appUrl(`/api/posts?offset=${offset}`),
+    );
+    assert.equal(response.status, 400, `offset=${offset}`);
+  }
+  assert.equal(requests.callCount(), 0);
+
+  const url = appUrl('/api/posts?offset=96');
+  const response = await globalThis.fetch(url);
+  const page = await response.json();
+  assert.deepEqual(
+    page.posts.map(({ id }) => id),
+    [97, 98, 99, 100],
+  );
+  assert.equal(page.hasMore, false);
+  const cached = await globalThis.fetch(url);
+  assert.deepEqual(await cached.json(), page);
+  assert.equal(requests.callCount(), 1);
+});
 
 test('the feed API returns only short previews and keeps whole words when possible', async (t) => {
   const opening = 'A quiet morning. '.repeat(5).trim();

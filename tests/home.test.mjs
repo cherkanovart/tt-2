@@ -156,6 +156,30 @@ test('a failed request keeps keyboard focus for retry and ignores repeated click
   );
 });
 
+async function assertRestoredFeed(page, { count, focusedPost, scrollY }) {
+  const focused = page.locator('ol a:focus');
+  await focused.waitFor();
+  assert.equal(await page.locator('ol a').count(), count);
+  assert.equal(await focused.getAttribute('href'), `/post-${focusedPost}`);
+  assert.equal(await page.evaluate(() => globalThis.scrollY), scrollY);
+}
+
+test('Back keeps posts loaded before going Forward to an article', async (t) => {
+  const { page, cards, more } = await openHome(t);
+  const comments = page.getByRole('link', { name: 'View comments' });
+  await cards.nth(3).click();
+  await comments.waitFor();
+  await page.goBack();
+  await more.click();
+  await cards.nth(23).waitFor();
+  const scrollY = await page.evaluate(() => globalThis.scrollY);
+
+  await page.goForward();
+  await comments.waitFor();
+  await page.goBack();
+  await assertRestoredFeed(page, { count: 24, focusedPost: 13, scrollY });
+});
+
 for (const action of ['browser Back', 'All posts']) {
   test(`${action} restores the loaded posts, focus and scroll position`, async (t) => {
     const { page, cards, more } = await openHome(t);
@@ -165,19 +189,18 @@ for (const action of ['browser Back', 'All posts']) {
     const position = await page.evaluate(() => globalThis.scrollY);
     await article.click();
     await page.waitForURL(appUrl('/post-18'));
-    await page.getByRole('link', { name: 'View comments' }).waitFor();
+    const comments = page.getByRole('link', { name: 'View comments' });
+    await comments.waitFor();
     if (action === 'browser Back') {
       await page.goBack();
     } else {
       await page.getByRole('link', { name: 'All posts' }).click();
     }
-    await cards.nth(23).waitFor();
-    assert.equal(await cards.count(), 24);
-    assert.equal(await page.evaluate(() => globalThis.scrollY), position);
-    assert.equal(
-      await article.evaluate((link) => link.matches(':focus')),
-      true,
-    );
+    await assertRestoredFeed(page, {
+      count: 24,
+      focusedPost: 18,
+      scrollY: position,
+    });
     await page.keyboard.press('Tab');
     assert.equal(
       await cards.nth(18).evaluate((link) => link.matches(':focus')),
@@ -186,6 +209,14 @@ for (const action of ['browser Back', 'All posts']) {
     await more.click();
     await cards.nth(24).waitFor();
     assert.equal(await cards.last().getAttribute('href'), '/post-25');
+    if (action === 'All posts') {
+      const scrollY = await page.evaluate(() => globalThis.scrollY);
+      await page.goBack();
+      await comments.waitFor();
+      await page.goForward();
+      await assertRestoredFeed(page, { count: 25, focusedPost: 25, scrollY });
+      assert.equal(await more.count(), 0);
+    }
     await page.reload();
     await cards.nth(11).waitFor();
     assert.equal(await cards.count(), 12);

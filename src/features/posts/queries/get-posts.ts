@@ -3,8 +3,11 @@ import {
   readJsonResponse,
   requestJsonPlaceholder,
 } from '@/lib/json-placeholder/client';
-import { POST_OFFSET_SCHEMA, POSTS_BATCH_SCHEMA } from './get-posts.schema';
-import type { PostsPage } from './get-posts.types';
+import {
+  POST_OFFSET_SCHEMA,
+  POSTS_BATCH_SCHEMA,
+  type PostsPage,
+} from './get-posts.schema';
 import {
   EXCERPT_MAX_LENGTH,
   POSTS_CACHE,

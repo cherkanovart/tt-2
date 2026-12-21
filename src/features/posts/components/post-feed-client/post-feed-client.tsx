@@ -16,24 +16,38 @@ function focusPost(list: HTMLOListElement | null, index: number) {
   return item;
 }
 
+function focusedPostIndex(list: HTMLOListElement | null) {
+  if (!list) return null;
+  const index = Array.from(list.children).findIndex((item) =>
+    item.contains(document.activeElement),
+  );
+  return index < 0 ? null : index;
+}
+
 export function PostFeedClient({ initialPage }: PostFeedClientProps) {
   const listRef = useRef<HTMLOListElement>(null);
   const revealIndexRef = useRef<number | null>(null);
   const [saved] = useState(readFeedSnapshot);
-  const [feed, setFeed] = useState(saved?.feed ?? initialPage);
+  const initialFeed = saved?.feed ?? initialPage;
+  const [feed, setFeed] = useState(initialFeed);
 
   useEffect(() => {
     if (!saved) return;
-    focusPost(listRef.current, saved.selectedIndex);
+    if (saved.selectedIndex !== null) {
+      focusPost(listRef.current, saved.selectedIndex);
+    }
     window.scrollTo({ top: saved.scrollY, behavior: 'instant' });
   }, [saved]);
 
   useLayoutEffect(() => {
+    if (feed === initialFeed) return;
     const index = revealIndexRef.current;
-    if (index === null) return;
-    revealIndexRef.current = null;
-    focusPost(listRef.current, index)?.scrollIntoView({ block: 'start' });
-  }, [feed]);
+    if (index !== null) {
+      revealIndexRef.current = null;
+      focusPost(listRef.current, index)?.scrollIntoView({ block: 'start' });
+    }
+    saveFeedSnapshot(feed, index ?? focusedPostIndex(listRef.current));
+  }, [feed, initialFeed]);
 
   async function loadMore(signal: AbortSignal) {
     const isUnchanged = captureReadingPosition();

@@ -38,9 +38,10 @@ The container runs the standalone Next.js build as the `node` user. It needs net
 
 - Pages in `src/app` compose the posts and comments features. The first batch renders on the server. Returning from a post restores the loaded feed, scroll position and focus.
 - The server validates post data with Zod before caching it. Posts and feed pages revalidate every five minutes. Comment requests bypass the cache.
-- The feed requests one extra post to determine whether another batch exists. Comments use the first unseen ID as the next cursor.
+- The feed requests one extra post to determine whether another batch exists. The feed API accepts offsets in steps of 12 from 0 to 96 for JSONPlaceholder's 100 posts.
+- Comments use the first unseen ID as the next cursor. Leaving a discussion cancels a pending request for more comments when the server receives the disconnect.
 
-Use a test email address when posting a comment. A Server Action sends the form to `POST /posts/{id}/comments`. A successful reply appears at the top of the discussion. If submission fails, the form keeps the draft.
+Use a test email address when posting a comment. You can type while JavaScript loads. Once the form is ready, **Post comment** sends the draft to `POST /posts/{id}/comments` through a Server Action. A successful reply appears at the top of the discussion. If submission fails, the form keeps the draft.
 
 **JSONPlaceholder simulates writes.** Your reply disappears when you leave or reload the page.
 

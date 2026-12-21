@@ -1,10 +1,12 @@
 import { z } from 'zod';
-import { POST_FEED_SCHEMA } from '@/features/posts/queries/get-posts.schema';
-import type { PostsPage } from '@/features/posts/queries/get-posts.types';
+import {
+  POST_FEED_SCHEMA,
+  type PostsPage,
+} from '@/features/posts/queries/get-posts.schema';
 
 const snapshotSchema = z.object({
   feed: POST_FEED_SCHEMA,
-  selectedIndex: z.int().nonnegative(),
+  selectedIndex: z.int().nonnegative().nullable(),
   scrollY: z.number().nonnegative(),
   timeOrigin: z.number(),
 });
@@ -23,7 +25,10 @@ export function readFeedSnapshot() {
     : lastVisit;
 }
 
-export function saveFeedSnapshot(feed: PostsPage, selectedIndex: number) {
+export function saveFeedSnapshot(
+  feed: PostsPage,
+  selectedIndex: number | null,
+) {
   const folioFeed = {
     feed,
     selectedIndex,
