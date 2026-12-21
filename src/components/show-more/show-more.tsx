@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useShowMore } from './use-show-more';
 import styles from './show-more.module.scss';
 import type { ShowMoreProps } from './show-more.types';
 
@@ -10,39 +10,19 @@ export function ShowMore({
   errorMessage,
   initialError,
 }: ShowMoreProps) {
-  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>(
-    initialError ? 'error' : 'idle',
-  );
-  const requestPending = useRef(false);
-  const isLoading = status === 'loading';
-  const hasError = status === 'error';
+  const { loadMore, isPending, hasError } = useShowMore(onLoad, initialError);
   const label = hasError ? 'Try again' : 'Show More';
-
-  async function handleClick() {
-    if (requestPending.current) return;
-
-    requestPending.current = true;
-    setStatus('loading');
-    try {
-      await onLoad();
-      setStatus('idle');
-    } catch {
-      setStatus('error');
-    } finally {
-      requestPending.current = false;
-    }
-  }
 
   return (
     <>
-      {isLoading && fallback}
+      {isPending && fallback}
       <div className={styles.showMore}>
         <button
           className={styles.showMore__button}
           type="button"
-          onClick={handleClick}
-          disabled={isLoading}
-          aria-busy={isLoading}
+          onClick={loadMore}
+          aria-disabled={isPending}
+          aria-busy={isPending}
         >
           {label}
         </button>

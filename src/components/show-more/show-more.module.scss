@@ -1,5 +1,6 @@
 .showMore {
   display: grid;
+  overflow-anchor: none;
   justify-items: center;
   gap: 12px;
   padding-block: 24px 8px;
@@ -15,7 +16,7 @@
     font-weight: 620;
     cursor: pointer;
 
-    &:hover:not(:disabled) {
+    &:hover:not([aria-disabled='true']) {
       background: var(--color-surface);
     }
 
@@ -24,7 +25,7 @@
       outline-offset: 4px;
     }
 
-    &:disabled {
+    &[aria-disabled='true'] {
       color: var(--color-text-muted);
       border-color: var(--color-border);
       cursor: progress;

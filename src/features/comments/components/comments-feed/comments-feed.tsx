@@ -18,9 +18,9 @@ export function CommentsFeed({
   const hasMore = cursor !== null;
   const initialError = initial === null;
 
-  async function loadMore() {
+  async function loadMore(signal: AbortSignal) {
     if (cursor === null) return;
-    const next = await getMoreComments(postId, cursor);
+    const next = await getMoreComments(postId, cursor, signal);
     setLoaded((current) => current.concat(next.comments));
     setCursor(next.nextCursor);
   }
