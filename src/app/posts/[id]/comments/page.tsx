@@ -1,8 +1,34 @@
+import { notFound } from 'next/navigation';
+import { Reader, SiteHeader } from '@/components';
+import { PostComments } from '@/features/comments/components';
+import { getComments } from '@/features/comments/queries/get-comments';
+import { parsePostId } from '@/features/posts/model/parse-post-id';
+import { getPost } from '@/features/posts/queries/get-post';
+
 export default async function CommentsPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
-  return <h1>Comments for post {id}</h1>;
+  const id = parsePostId((await params).id);
+  if (id === null) notFound();
+
+  const post = await getPost(id);
+  if (!post) notFound();
+
+  const comments = await getComments(post.id);
+
+  return (
+    <>
+      <SiteHeader />
+      <Reader backHref={`/post-${post.id}`} backLabel="Back to post">
+        <PostComments
+          key={post.id}
+          postId={post.id}
+          postTitle={post.title}
+          initialComments={comments}
+        />
+      </Reader>
+    </>
+  );
 }
