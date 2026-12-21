@@ -18,9 +18,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Architecture
 
-- Organize the project by feature. Keep App Router entry points and page composition in `src/app`.
-- Keep feature components, styles, state, and requests together in `src/features/<feature>`.
-- Put shared UI in `src/components` and shared technical helpers in `src/lib` as needed.
+- Keep App Router entry points and page composition in `src/app`. Pages read route parameters, call feature queries for server-rendered data, handle route outcomes with APIs such as `notFound()`, and pass the results to components.
+- Keep business logic in `src/features/<feature>`. The feature owns its validation, data mapping, pagination, and interaction state.
+- Keep feature data types, their schemas, and ID parsing in `model/`. Keep read operations, their endpoint settings, and query-specific validation in `queries/`.
+- Keep the shared JSONPlaceholder HTTP client in `src/lib/json-placeholder`. Feature queries choose the endpoint and validate the response.
+- Put shared UI in `src/components`.
 
 ## Component folders and exports
 
