@@ -16,6 +16,19 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Commit messages
+## Architecture
+
+- Organize the project by feature. Keep App Router entry points and page composition in `src/app`.
+- Keep feature components, styles, state, and requests together in `src/features/<feature>`.
+- Put shared UI in `src/components` and shared technical helpers in `src/lib` as needed.
+
+## Styles
+
+- Use SCSS Modules (`*.module.scss`) and BEM class names such as `post-grid__title`.
+- Keep semantic color and typography tokens in `src/app/globals.scss`. Reference those tokens from component styles.
+
+## Git
+
+Work on `main`.
 
 Use Conventional Commits and keep the `commit-msg` hook enabled.
