@@ -18,6 +18,9 @@ const messages = {
 
 export function ErrorPage({ status, onRetry }: ErrorPageProps) {
   const { title, description } = messages[status];
+  const homeLinkClass = onRetry
+    ? styles.errorPage__link
+    : styles.errorPage__button;
 
   return (
     <div className={styles.errorPage}>
@@ -42,12 +45,7 @@ export function ErrorPage({ status, onRetry }: ErrorPageProps) {
                 Try again
               </button>
             )}
-            <Link
-              className={
-                onRetry ? styles.errorPage__link : styles.errorPage__button
-              }
-              href="/"
-            >
+            <Link className={homeLinkClass} href="/">
               <ArrowLeft size={17} aria-hidden />
               All posts
             </Link>
