@@ -1,2 +1,2 @@
 #!/bin/sh
-exec node scripts/check-staged-format.mjs
+exec npm run --silent format:staged

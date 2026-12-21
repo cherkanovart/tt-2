@@ -4,13 +4,12 @@ FROM node:${NODE_VERSION}-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN npm install --global pnpm@12.6.0
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json package-lock.json ./
 COPY scripts/install-git-hooks.mjs ./scripts/install-git-hooks.mjs
-RUN pnpm install --frozen-lockfile
+RUN --mount=type=cache,target=/root/.npm npm ci
 
 COPY . .
-RUN FOLIO_STANDALONE_BUILD=1 pnpm build
+RUN FOLIO_STANDALONE_BUILD=1 npm run build
 
 FROM node:${NODE_VERSION}-bookworm-slim AS runtime
 WORKDIR /app

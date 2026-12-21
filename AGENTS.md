@@ -52,6 +52,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 Work on `main`.
 
-- Format the files you edit with Prettier before staging them. Run `pnpm exec prettier --write <files>` for the files you changed.
+- Format the files you edit with Prettier before staging them. Run `npm exec -- prettier --write <files>` for the files you changed.
 - Keep `pre-commit` enabled. It checks the staged file contents with Prettier and blocks commits with formatting issues.
 - Use Conventional Commits and keep the `commit-msg` hook enabled.
