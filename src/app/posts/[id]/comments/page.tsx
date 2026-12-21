@@ -18,7 +18,7 @@ export default async function CommentsPage({
     (error: unknown) => ({ error }),
   );
 
-  const post = await getPost(id);
+  const post = await getPost(id, { cached: true });
   if (!post) notFound();
 
   const result = await commentsRequest;
