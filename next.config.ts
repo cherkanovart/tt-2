@@ -17,6 +17,7 @@ function withPostIdPattern(path: string) {
 }
 
 const nextConfig: NextConfig = {
+  output: process.env.FOLIO_STANDALONE_BUILD === '1' ? 'standalone' : undefined,
   turbopack: { root: process.cwd() },
   redirects() {
     return POST_ROUTES.map(({ publicPath, appPath }) => ({
