@@ -12,7 +12,7 @@ export default async function PostPage({
   const id = parsePostId((await params).id);
   if (id === null) notFound();
 
-  const post = await getPost(id, { cached: true });
+  const post = await getPost(id);
   if (!post) notFound();
 
   return (

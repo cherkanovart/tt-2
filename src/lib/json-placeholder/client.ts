@@ -6,11 +6,11 @@ import {
 
 export function requestJsonPlaceholder(
   path: string,
-  init: Pick<RequestInit, 'method' | 'headers' | 'body' | 'next'> = {},
+  init: Pick<RequestInit, 'method' | 'headers' | 'body'> = {},
 ): Promise<Response> {
   return fetch(`${JSON_PLACEHOLDER_ORIGIN}${path}`, {
     ...init,
-    cache: init.next?.revalidate === undefined ? 'no-store' : undefined,
+    cache: 'no-store',
     signal: AbortSignal.timeout(JSON_PLACEHOLDER_TIMEOUT_MS),
   });
 }

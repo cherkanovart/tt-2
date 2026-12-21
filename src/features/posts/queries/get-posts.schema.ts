@@ -13,10 +13,15 @@ export const POST_OFFSET_PARAM_SCHEMA = z
   .transform(Number)
   .pipe(POST_OFFSET_SCHEMA);
 
-export const POSTS_PAGE_SCHEMA = z
+export const POSTS_BATCH_SCHEMA = z
   .array(POST_SCHEMA)
-  .max(POSTS_PER_PAGE, { error: POST_PAGE_LIMIT_ERROR });
+  .max(POSTS_PER_PAGE + 1, { error: POST_PAGE_LIMIT_ERROR });
 
-export const POST_PREVIEWS_PAGE_SCHEMA = z
-  .array(POST_PREVIEW_SCHEMA)
-  .max(POSTS_PER_PAGE);
+export const POST_FEED_SCHEMA = z.object({
+  posts: z.array(POST_PREVIEW_SCHEMA),
+  hasMore: z.boolean(),
+});
+
+export const POSTS_PAGE_SCHEMA = POST_FEED_SCHEMA.extend({
+  posts: POST_FEED_SCHEMA.shape.posts.max(POSTS_PER_PAGE),
+});

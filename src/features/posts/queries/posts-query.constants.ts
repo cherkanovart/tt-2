@@ -1,5 +1,5 @@
 export const POSTS_PATH = '/posts';
-export const POSTS_CACHE = { next: { revalidate: 5 * 60 } } as const;
+export const POSTS_CACHE = { revalidate: 5 * 60 } as const;
 export const POSTS_PER_PAGE = 12;
 export const POSTS_PAGE_API_PATH = '/api/posts';
 export const INVALID_POST_OFFSET_ERROR = 'Invalid posts offset.';

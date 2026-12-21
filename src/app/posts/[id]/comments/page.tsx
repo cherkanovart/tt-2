@@ -14,7 +14,7 @@ export default async function CommentsPage({
   if (id === null) notFound();
 
   const initialPage = getComments(id).catch(() => null);
-  const post = await getPost(id, { cached: true });
+  const post = await getPost(id);
   if (!post) notFound();
 
   return (

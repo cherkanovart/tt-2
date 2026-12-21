@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache';
 import {
   readJsonResponse,
   requestJsonPlaceholder,
@@ -11,19 +12,8 @@ import {
   POSTS_PATH,
 } from './posts-query.constants';
 
-export async function getPost(
-  id: PostId,
-  { cached = false } = {},
-): Promise<Post | null> {
-  const response = await requestJsonPlaceholder(
-    `${POSTS_PATH}/${id}`,
-    cached ? POSTS_CACHE : undefined,
-  );
-
-  if (response.status === HTTP_NOT_FOUND) {
-    return null;
-  }
-
+async function fetchPost(id: PostId): Promise<Post> {
+  const response = await requestJsonPlaceholder(`${POSTS_PATH}/${id}`);
   const payload = await readJsonResponse(response);
   const post = POST_SCHEMA.parse(payload);
 
@@ -32,4 +22,15 @@ export async function getPost(
   }
 
   return post;
+}
+
+const getCachedPost = unstable_cache(fetchPost, ['post'], POSTS_CACHE);
+
+export async function getPost(id: PostId): Promise<Post | null> {
+  try {
+    return await getCachedPost(id);
+  } catch (error) {
+    if (error instanceof Error && error.cause === HTTP_NOT_FOUND) return null;
+    throw error;
+  }
 }

@@ -16,8 +16,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const posts = await getPosts(offset.data);
-    return Response.json(posts);
+    return Response.json(await getPosts(offset.data));
   } catch {
     return Response.json({ error: LOAD_MORE_POSTS_ERROR }, { status: 502 });
   }

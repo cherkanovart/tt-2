@@ -1,10 +1,5 @@
-import type { PostPreview } from '@/features/posts/model/post.types';
+import type { PostsPage } from '@/features/posts/queries/get-posts.types';
 
 export type PostFeedClientProps = {
-  initialPosts: readonly PostPreview[];
-};
-
-export type PostFeedState = {
-  posts: readonly PostPreview[];
-  hasMore: boolean;
+  initialPage: PostsPage;
 };

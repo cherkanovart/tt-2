@@ -1,8 +1,8 @@
-import { PostFeedClient } from '@/features/posts/components/post-feed-client/post-feed-client';
 import { getPosts } from '@/features/posts/queries/get-posts';
+import { PostFeedClient } from '../post-feed-client/post-feed-client';
 
 export async function PostFeed() {
-  const posts = await getPosts();
+  const initialPage = await getPosts();
 
-  return <PostFeedClient initialPosts={posts} />;
+  return <PostFeedClient initialPage={initialPage} />;
 }
