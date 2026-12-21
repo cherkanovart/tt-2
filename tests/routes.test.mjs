@@ -6,12 +6,21 @@ import { test } from 'node:test';
 globalThis.AsyncLocalStorage ??= AsyncLocalStorage;
 const { getRedirectUrl, getRewrittenUrl, unstable_getResponseFromNextConfig } =
   await import('next/experimental/testing/server.js');
-const nextConfig = createRequire(import.meta.url)('../next.config.ts').default;
+const require = createRequire(import.meta.url);
+const { getPostPaths } = require('../src/features/posts/post-paths.ts');
+const nextConfig = require('../next.config.ts').default;
 const origin = 'https://folio.test';
 
 function route(path) {
   return unstable_getResponseFromNextConfig({ url: origin + path, nextConfig });
 }
+
+test('post links use the public paths for the article and its comments', () => {
+  assert.deepEqual(getPostPaths(42), {
+    post: '/post-42',
+    comments: '/post-42-comments',
+  });
+});
 
 for (const [url, page] of [
   ['/post-1', '/posts/1'],

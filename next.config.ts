@@ -1,13 +1,14 @@
 import type { NextConfig } from 'next';
+import { getPostPaths } from './src/features/posts/post-paths.ts';
 
 const POSITIVE_ID_PATTERN = '[1-9][0-9]*';
-const POST_PUBLIC_PATH = '/post-:id';
+const POST_PUBLIC_PATHS = getPostPaths(':id');
 const POST_APP_PATH = '/posts/:id';
 
 const POST_ROUTES = [
-  { publicPath: POST_PUBLIC_PATH, appPath: POST_APP_PATH },
+  { publicPath: POST_PUBLIC_PATHS.post, appPath: POST_APP_PATH },
   {
-    publicPath: `${POST_PUBLIC_PATH}-comments`,
+    publicPath: POST_PUBLIC_PATHS.comments,
     appPath: `${POST_APP_PATH}/comments`,
   },
 ];

@@ -1,17 +1,19 @@
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { LinkLabel } from '@/components';
+import { getPostPaths } from '@/features/posts/post-paths';
 import styles from './post-card.module.scss';
 import type { PostCardProps } from './post-card.types';
 
 export function PostCard({ post, className, onNavigate }: PostCardProps) {
   const cardClass = [styles.postCard, className].filter(Boolean).join(' ');
   const titleId = `post-${post.id}-title`;
+  const paths = getPostPaths(post.id);
 
   return (
     <Link
       className={cardClass}
-      href={`/post-${post.id}`}
+      href={paths.post}
       aria-labelledby={titleId}
       prefetch={false}
       onNavigate={onNavigate}
