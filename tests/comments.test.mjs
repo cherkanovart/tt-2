@@ -44,6 +44,36 @@ async function submitComment(page) {
   await page.getByRole('button', { name: 'Post comment' }).click();
 }
 
+test('a draft typed before hydration can only be submitted once the form is ready', async (t) => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const scripts = Promise.withResolvers();
+  t.after(async () => {
+    scripts.resolve();
+    await page.close();
+  });
+  page.setDefaultTimeout(5000);
+  await page.route('**/*.js*', async (route) => {
+    await scripts.promise;
+    await route.continue();
+  });
+  const writes = intercept(t, 'POST /posts/1/comments', () => undefined);
+  await page.goto(appUrl('/post-1-comments'), { waitUntil: 'commit' });
+  const submit = page.getByRole('button', { name: 'Post comment' });
+  const email = page.getByLabel('Email', { exact: true });
+  await page.getByLabel('Name', { exact: true }).fill('iReader');
+  await email.fill('reader@example.com');
+  await page.getByLabel('Comment', { exact: true }).fill('iOS feedback');
+  assert.equal(await submit.isDisabled(), true);
+  await email.press('Enter');
+  scripts.resolve();
+  await submit.click();
+  const reply = page.locator('ol li').first();
+  await reply.getByText('iOS feedback', { exact: true }).waitFor();
+  assert.equal(await reply.locator('h2').innerText(), 'iReader');
+  assert.equal(await reply.locator('p').innerText(), 'iOS feedback');
+  assert.equal(writes.callCount(), 1);
+});
+
 test('the email field keeps the demo hint alongside its validation error', async (t) => {
   const page = await openComments(t);
   const email = page.getByLabel('Email', { exact: true });
@@ -134,26 +164,34 @@ for (const [reason, status, result] of [
   });
 }
 
-test('leaving the discussion cancels the pending page request', async (t) => {
+test('leaving the discussion cancels both pending requests', async (t) => {
   const page = await openComments(t);
   const ready = Promise.withResolvers();
-  intercept(t, 'GET /posts/1/comments', () => ready.promise);
+  const deadline = { timeout: 3_000 };
+  let upstreamSignal;
+  intercept(t, 'GET /posts/1/comments', (_, { signal }) => {
+    upstreamSignal = signal;
+    return ready.promise;
+  });
   const nextPage = appUrl('/api/posts/1/comments?cursor=21');
 
   try {
-    await Promise.all([
-      page.waitForRequest(nextPage),
-      page.getByRole('button', { name: 'Show More' }).click(),
-    ]);
+    await page.getByRole('button', { name: 'Show More' }).click();
+    await t.waitFor(
+      () => assert.equal(upstreamSignal?.aborted, false),
+      deadline,
+    );
     const [cancelled] = await Promise.all([
       page.waitForEvent(
         'requestfailed',
         (request) => request.url() === nextPage,
       ),
+      t.waitFor(() => assert.equal(upstreamSignal.aborted, true), deadline),
       page.getByRole('link', { name: 'Back to post' }).click(),
       page.getByRole('link', { name: 'View comments' }).waitFor(),
     ]);
     assert.match(cancelled.failure().errorText, /ABORTED/);
+    assert.notEqual(upstreamSignal.reason.name, 'TimeoutError');
   } finally {
     ready.resolve();
   }

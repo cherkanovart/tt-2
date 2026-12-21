@@ -27,3 +27,5 @@ export function commentsPageSchema(postId: PostId, cursor?: number) {
     nextCursor: COMMENT_SCHEMA.shape.id.nullable(),
   });
 }
+
+export type CommentsPage = z.infer<ReturnType<typeof commentsPageSchema>>;

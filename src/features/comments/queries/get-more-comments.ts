@@ -1,8 +1,7 @@
 import type { PostId } from '@/features/posts/model/post.types';
 import { fetchPage } from '@/lib/fetch-page';
 import { getCommentsPath } from './comments-path';
-import { commentsPageSchema } from './get-comments.schema';
-import type { CommentsPage } from './get-comments.types';
+import { commentsPageSchema, type CommentsPage } from './get-comments.schema';
 
 export async function getMoreComments(
   postId: PostId,

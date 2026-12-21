@@ -21,7 +21,8 @@ export async function GET(
   }
 
   try {
-    return Response.json(await getComments(postId, cursor.data));
+    const page = await getComments(postId, cursor.data, request.signal);
+    return Response.json(page);
   } catch {
     return Response.json({ error: LOAD_COMMENTS_ERROR }, { status: 502 });
   }

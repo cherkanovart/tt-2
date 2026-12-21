@@ -27,9 +27,4 @@
     line-height: 1.65;
     white-space: pre-line;
   }
-
-  &__author::first-letter,
-  &__body::first-letter {
-    text-transform: uppercase;
-  }
 }

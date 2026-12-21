@@ -8,7 +8,8 @@ import { useCommentForm } from './use-comment-form';
 
 export function CommentForm(props: CommentFormProps) {
   const hintId = useId();
-  const { register, onSubmit, errors, isSubmitting } = useCommentForm(props);
+  const { register, onSubmit, errors, isReady, isSubmitting } =
+    useCommentForm(props);
   const submitError = errors.root?.message;
 
   return (
@@ -61,6 +62,7 @@ export function CommentForm(props: CommentFormProps) {
         <button
           className={styles.commentForm__submit}
           type="submit"
+          disabled={!isReady}
           aria-busy={isSubmitting}
         >
           <span className={styles.commentForm__submitLabel}>Post comment</span>

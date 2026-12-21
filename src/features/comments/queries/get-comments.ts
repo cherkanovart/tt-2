@@ -5,12 +5,12 @@ import {
 } from '@/lib/json-placeholder/client';
 import { getCommentsPath } from './comments-path';
 import { COMMENTS_PER_PAGE } from './comments-query.constants';
-import { commentsBatchSchema } from './get-comments.schema';
-import type { CommentsPage } from './get-comments.types';
+import { commentsBatchSchema, type CommentsPage } from './get-comments.schema';
 
 export async function getComments(
   postId: PostId,
   cursor?: number,
+  signal?: AbortSignal,
 ): Promise<CommentsPage> {
   const params = new URLSearchParams({
     _sort: 'id',
@@ -21,6 +21,7 @@ export async function getComments(
 
   const response = await requestJsonPlaceholder(
     `${getCommentsPath(postId)}?${params}`,
+    { signal },
   );
   const data = await readJsonResponse(response);
   const batch = commentsBatchSchema(postId, cursor).parse(data);

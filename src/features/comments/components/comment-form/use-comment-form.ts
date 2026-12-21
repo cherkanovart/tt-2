@@ -13,7 +13,7 @@ export function useCommentForm({ postId, onPosted }: CommentFormProps) {
     handleSubmit,
     reset,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors, isReady, isSubmitting },
   } = useForm({
     resolver: zodResolver(COMMENT_FORM_SCHEMA),
     defaultValues: { name: '', email: '', body: '' },
@@ -39,5 +39,5 @@ export function useCommentForm({ postId, onPosted }: CommentFormProps) {
     submit(event).catch(() => showError());
   }
 
-  return { register, onSubmit, errors, isSubmitting };
+  return { register, onSubmit, errors, isReady, isSubmitting };
 }
