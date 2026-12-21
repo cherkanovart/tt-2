@@ -6,3 +6,5 @@ export const LOAD_MORE_POSTS_ERROR =
   'Could not load more posts. Please try again.';
 export const POST_PAGE_LIMIT_ERROR =
   'JSONPlaceholder returned more posts than requested.';
+export const POST_ID_MISMATCH_ERROR =
+  'JSONPlaceholder returned a post with a different ID.';

@@ -1,0 +1,35 @@
+.reader {
+  width: var(--page-width);
+  max-width: 45rem;
+  margin-inline: auto;
+  padding-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 90px);
+  overflow-wrap: anywhere;
+
+  h1 {
+    font: 460 clamp(2.5rem, 5.1vw, 4.375rem) / 1.04 var(--font-display);
+    letter-spacing: -0.038em;
+    text-wrap: balance;
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    min-height: 44px;
+    margin-block-end: clamp(26px, 4.5vw, 54px);
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 530;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 4px;
+    }
+  }
+}

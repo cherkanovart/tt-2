@@ -1,0 +1,25 @@
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import styles from './post-article.module.scss';
+import type { PostArticleProps } from './post-article.types';
+
+export function PostArticle({ post }: PostArticleProps) {
+  return (
+    <article className={styles.postArticle}>
+      <header className={styles.postArticle__header}>
+        <span className={styles.postArticle__number}>Post {post.id}</span>
+        <h1 className={styles.postArticle__title}>{post.title}</h1>
+      </header>
+
+      <p className={styles.postArticle__body}>{post.body}</p>
+
+      <Link
+        className={styles.postArticle__commentsLink}
+        href={`/post-${post.id}-comments`}
+      >
+        View comments
+        <ArrowRight size={18} aria-hidden />
+      </Link>
+    </article>
+  );
+}

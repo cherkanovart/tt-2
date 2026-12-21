@@ -1,3 +1,5 @@
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource-variable/newsreader/standard.css';
 import type { ReactNode } from 'react';
 import './globals.scss';
 

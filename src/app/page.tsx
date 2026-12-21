@@ -1,9 +1,7 @@
-import '@fontsource-variable/dm-sans/wght.css';
-import '@fontsource-variable/newsreader/standard.css';
 import '@fontsource-variable/newsreader/standard-italic.css';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import { SiteHeader } from '@/components';
 import { PostFeed } from '@/features/posts/components';
 import styles from './page.module.scss';
 
@@ -13,15 +11,9 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className={styles.home}>
-      <div className={styles.home__shell}>
-        <header className={styles.home__masthead}>
-          <Link className={styles.home__brand} href="/">
-            <span className={styles.home__logo} aria-hidden />
-            Folio
-          </Link>
-        </header>
-
+    <>
+      <SiteHeader />
+      <div className={styles.home}>
         <div className={styles.home__intro}>
           <h1 className={styles.home__title}>
             The <em>Journal</em>
@@ -45,6 +37,6 @@ export default function HomePage() {
           <a href="https://jsonplaceholder.typicode.com/">JSONPlaceholder</a>
         </footer>
       </div>
-    </div>
+    </>
   );
 }

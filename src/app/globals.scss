@@ -7,8 +7,13 @@
   --color-border: #d5d4cd;
   --font-body: 'DM Sans Variable', system-ui, sans-serif;
   --font-display: 'Newsreader Variable', Georgia, serif;
+  --page-width: min(72.5rem, 89%);
 }
 
 body {
+  min-height: 100dvh;
   margin: 0;
+  background: var(--color-background);
+  color: var(--color-primary);
+  font: 400 1rem/1.5 var(--font-body);
 }
