@@ -17,6 +17,7 @@ export default async function PostPage({
 
   return (
     <>
+      <title>{`${post.title} · Folio`}</title>
       <SiteHeader />
       <Reader backHref="/" backLabel="All posts">
         <PostArticle post={post} />

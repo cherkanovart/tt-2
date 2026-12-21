@@ -19,6 +19,7 @@ export default async function CommentsPage({
 
   return (
     <>
+      <title>{`Comments on ${post.title} · Folio`}</title>
       <SiteHeader />
       <Reader backHref={`/post-${post.id}`} backLabel="Back to post">
         <PostComments
